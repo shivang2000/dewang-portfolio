@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git clone:*)",
+      "Bash(brew install:*)",
+      "Bash(git lfs:*)",
+      "Bash(ls -la /Users/shivang/dev/dewang-portfolio/*.pdf /Users/shivang/dev/dewang-portfolio/**/*.pdf)",
+      "Bash(pdftoppm -v)",
+      "Bash(pdftotext:*)",
+      "Bash(mkdir -p /tmp/dewang-pdfs)",
+      "Bash(mv /Users/shivang/dev/dewang-portfolio/*.pdf /tmp/dewang-pdfs/)",
+      "Bash(npx:*)",
+      "Bash(kill %1)"
+    ]
+  }
+}
