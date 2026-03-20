@@ -31,8 +31,9 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 data-cursor="disable"
                 className="contact-social"
+                style={{ display: "flex", alignItems: "center", gap: "8px" }}
               >
-                LinkedIn <MdArrowOutward />
+                <span>LinkedIn</span> <MdArrowOutward />
               </a>
               <h4 style={{ marginTop: 20 }}>Phone</h4>
               {personal.phones.map((phone) => (
@@ -41,8 +42,9 @@ export default function Contact() {
                   href={`tel:${phone.replace(/\s/g, "")}`}
                   data-cursor="disable"
                   className="contact-social"
+                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
                 >
-                  {phone} <MdArrowOutward />
+                  <span>{phone}</span> <MdArrowOutward />
                 </a>
               ))}
             </div>

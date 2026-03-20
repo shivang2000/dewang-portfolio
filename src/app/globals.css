@@ -1237,6 +1237,10 @@ main {
 a.contact-social {
   font-size: 25px;
   border-bottom: 1px solid #ccc;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .contact-box h2 {
