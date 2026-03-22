@@ -19,7 +19,11 @@ export default function About() {
           About Me
         </TextReveal>
         <FadeIn direction="up" delay={0.2}>
-          <p className="para">{personal.bio}</p>
+          <ul className="about-bio-list">
+            {personal.bio.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
         </FadeIn>
         <FadeIn direction="up" delay={0.4}>
           <div style={{ display: "flex", gap: "30px", flexWrap: "wrap", marginTop: "40px" }}>

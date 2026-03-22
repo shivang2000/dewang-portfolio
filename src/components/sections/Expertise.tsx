@@ -13,19 +13,21 @@ export default function Expertise() {
   };
 
   useEffect(() => {
+    const handlers = new Map<HTMLDivElement, () => void>();
     if (ScrollTrigger.isTouch) {
-      containerRef.current.forEach((container) => {
+      containerRef.current.forEach((container, index) => {
         if (container) {
           container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
+          const handler = () => handleClick(container);
+          handlers.set(container, handler);
+          container.addEventListener("click", handler);
+          if (index === 0) container.classList.add("what-content-active");
         }
       });
     }
     return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
+      handlers.forEach((handler, container) => {
+        container.removeEventListener("click", handler);
       });
     };
   }, []);
@@ -59,9 +61,7 @@ export default function Expertise() {
               <div className="what-border1">
                 <svg height="100%">
                   <line x1="0" y1="0" x2="100%" y2="0" stroke="white" strokeWidth="2" strokeDasharray="6,6" />
-                  {index < expertise.length - 1 && (
-                    <line x1="0" y1="100%" x2="100%" y2="100%" stroke="white" strokeWidth="2" strokeDasharray="6,6" />
-                  )}
+                  <line x1="0" y1="100%" x2="100%" y2="100%" stroke="white" strokeWidth="2" strokeDasharray="6,6" />
                 </svg>
               </div>
               <div className="what-corner" />

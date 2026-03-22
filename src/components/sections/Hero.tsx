@@ -64,7 +64,7 @@ export default function Hero() {
               A Finance
             </h3>
             <h2 className="text-[32px] sm:text-[35px] md:text-[45px] xl:text-[65px] font-semibold tracking-[2px] leading-[0.95] m-0 ml-1 md:ml-5 uppercase">
-              {personal.tagline.split(" ").pop()}
+              {personal.tagline.split(" ").slice(-2).join(" ")}
             </h2>
           </div>
         </FadeIn>
